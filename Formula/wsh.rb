@@ -2,8 +2,8 @@
 class Wsh < Formula
   desc "Zsh with built-in autosuggestions, highlighting, history search and fast prompts"
   homepage "https://github.com/wakamex/wsh"
-  url "https://github.com/wakamex/wsh/releases/download/v0.4.8/wsh-v0.4.8-source.tar.gz"
-  sha256 "a731e85be0a5ad8c00e1d90f5a90174f15e07790feb0b9fc560ddbb6e2df29f0"
+  url "https://github.com/wakamex/wsh/releases/download/v0.4.9/wsh-v0.4.9-source.tar.gz"
+  sha256 "402e7eb685aa83a952e5cf2bc4f2d9f8b4051e29589717d6c39db9bb6165b322"
   license all_of: ["MIT", "MIT-Modern-Variant", "ISC", "GPL-2.0-only", "BSD-3-Clause"]
 
   depends_on "autoconf" => :build
@@ -32,10 +32,12 @@ class Wsh < Formula
 
   def install
     (buildpath/"build/cache").mkpath
-    cp resource("zsh-source").fetch, buildpath/"build/cache/zsh-cad0d67c76e2be7371cf3526b79ea2581810d35a.tar.gz"
+    # Homebrew downloads and verifies resources before the build starts; fetching again here, in
+    # the build process, fails with a NameError in some Homebrew releases.
+    cp resource("zsh-source").cached_download, buildpath/"build/cache/zsh-cad0d67c76e2be7371cf3526b79ea2581810d35a.tar.gz"
     # The build scripts use GNU coreutils, sed and tar options.
     %w[coreutils gnu-sed gnu-tar].each { |f| ENV.prepend_path "PATH", Formula[f].opt_libexec/"gnubin" }
-    ENV["WSH_SOURCE_REVISION"] = "7caddc4314d7a530fb5e16f1c3c86e2f03916936"
+    ENV["WSH_SOURCE_REVISION"] = "0d2b2a21b738958de4531df1b9f7386dbf508629"
     ENV["WSH_OFFLINE"] = "1"
     system "zsh", "./build/build-native-installation.zsh"
     bundles = Dir["bundles/*/share/wsh/manifest.json"].map { |manifest| File.expand_path("../../..", manifest) }
