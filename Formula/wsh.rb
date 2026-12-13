@@ -2,8 +2,8 @@
 class Wsh < Formula
   desc "Zsh with built-in autosuggestions, highlighting, history search and fast prompts"
   homepage "https://github.com/wakamex/wsh"
-  url "https://github.com/wakamex/wsh/releases/download/v0.4.9/wsh-v0.4.9-source.tar.gz"
-  sha256 "402e7eb685aa83a952e5cf2bc4f2d9f8b4051e29589717d6c39db9bb6165b322"
+  url "https://github.com/wakamex/wsh/releases/download/v0.4.10/wsh-v0.4.10-source.tar.gz"
+  sha256 "60a5c77c67637aa178eb2cf12a9c3961afb877a564109c08ed4711b0b3c8f3de"
   license all_of: ["MIT", "MIT-Modern-Variant", "ISC", "GPL-2.0-only", "BSD-3-Clause"]
 
   depends_on "autoconf" => :build
@@ -37,8 +37,11 @@ class Wsh < Formula
     cp resource("zsh-source").cached_download, buildpath/"build/cache/zsh-cad0d67c76e2be7371cf3526b79ea2581810d35a.tar.gz"
     # The build scripts use GNU coreutils, sed and tar options.
     %w[coreutils gnu-sed gnu-tar].each { |f| ENV.prepend_path "PATH", Formula[f].opt_libexec/"gnubin" }
-    ENV["WSH_SOURCE_REVISION"] = "0d2b2a21b738958de4531df1b9f7386dbf508629"
+    ENV["WSH_SOURCE_REVISION"] = "4cb188684942387b77cce70fbb046e0c3e612e69"
     ENV["WSH_OFFLINE"] = "1"
+    # Zsh's own test suite has timing tests that can fail on a busy machine and would fail the
+    # install. CI runs it on macOS and Ubuntu for every commit; `brew test` checks the result.
+    ENV["WSH_ZSH_CHECK"] = "0"
     system "zsh", "./build/build-native-installation.zsh"
     bundles = Dir["bundles/*/share/wsh/manifest.json"].map { |manifest| File.expand_path("../../..", manifest) }
     odie "expected one built installation, found #{bundles.length}" if bundles.length != 1
