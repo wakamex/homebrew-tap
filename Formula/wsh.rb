@@ -2,8 +2,8 @@
 class Wsh < Formula
   desc "Zsh with built-in autosuggestions, highlighting, history search and fast prompts"
   homepage "https://github.com/wakamex/wsh"
-  url "https://github.com/wakamex/wsh/releases/download/v0.4.10/wsh-v0.4.10-source.tar.gz"
-  sha256 "60a5c77c67637aa178eb2cf12a9c3961afb877a564109c08ed4711b0b3c8f3de"
+  url "https://github.com/wakamex/wsh/releases/download/v0.4.11/wsh-v0.4.11-source.tar.gz"
+  sha256 "317ea4581721136f7c29f656b73a7562056941a3f4a7fb654a6513feb932124b"
   license all_of: ["MIT", "MIT-Modern-Variant", "ISC", "GPL-2.0-only", "BSD-3-Clause"]
 
   depends_on "autoconf" => :build
@@ -26,18 +26,18 @@ class Wsh < Formula
 
   # The pinned upstream Zsh source that Wsh patches, verified again by the build.
   resource "zsh-source" do
-    url "https://github.com/zsh-users/zsh/archive/cad0d67c76e2be7371cf3526b79ea2581810d35a.tar.gz"
-    sha256 "79120ee69dde051792ec548817126381331f26a7131244aab17d4d2cbb5b1819"
+    url "https://github.com/zsh-users/zsh/archive/83fbf204730b4f0900c40f5ef10a71edf929319e.tar.gz"
+    sha256 "11e15f3f13c6cb2db39049c68c7cfcc8887763a39df9ffcd18da2bafeb8e2d11"
   end
 
   def install
     (buildpath/"build/cache").mkpath
     # Homebrew downloads and verifies resources before the build starts; fetching again here, in
     # the build process, fails with a NameError in some Homebrew releases.
-    cp resource("zsh-source").cached_download, buildpath/"build/cache/zsh-cad0d67c76e2be7371cf3526b79ea2581810d35a.tar.gz"
+    cp resource("zsh-source").cached_download, buildpath/"build/cache/zsh-83fbf204730b4f0900c40f5ef10a71edf929319e.tar.gz"
     # The build scripts use GNU coreutils, sed and tar options.
     %w[coreutils gnu-sed gnu-tar].each { |f| ENV.prepend_path "PATH", Formula[f].opt_libexec/"gnubin" }
-    ENV["WSH_SOURCE_REVISION"] = "4cb188684942387b77cce70fbb046e0c3e612e69"
+    ENV["WSH_SOURCE_REVISION"] = "7238e74d9664e2774ae36cc5a47977a38950cfed"
     ENV["WSH_OFFLINE"] = "1"
     # Zsh's own test suite has timing tests that can fail on a busy machine and would fail the
     # install. CI runs it on macOS and Ubuntu for every commit; `brew test` checks the result.
