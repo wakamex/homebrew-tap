@@ -2,20 +2,20 @@
 class Gmind < Formula
   desc "Cross-platform Rust toolkit for EVE Frontier Ghost Protocol"
   homepage "https://github.com/wakamex/ghost-mind"
-  version "0.4.0"
+  version "0.5.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/wakamex/ghost-mind/releases/download/v0.4.0/gmind-v0.4.0-aarch64-apple-darwin.tar.gz"
-      sha256 "571f628e1176917ef5f4a8db708234ce64d767e5b453c49ce86fac91c4c3815e"
+      url "https://github.com/wakamex/ghost-mind/releases/download/v0.5.0/gmind-v0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "bd0c2924e86901f2815a17e1471d472ee600dc380976a9a1ed3281103de6fe45"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/wakamex/ghost-mind/releases/download/v0.4.0/gmind-v0.4.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "973c2376705e635fff8d86f28440b34e7e1c0282f96dcd435b9b076cfea041e7"
+      url "https://github.com/wakamex/ghost-mind/releases/download/v0.5.0/gmind-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "931e3c25e479493569a0461d84161766e88fc8cfdb71dc703ae79466fe460d65"
     end
   end
 
